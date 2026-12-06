@@ -122,6 +122,7 @@
             }
         }
 
+        // This function used to delete a user
         public function delete() {
             session_start();
 
@@ -130,6 +131,7 @@
             $sql = "DELETE FROM users WHERE id = $id";
 
             if ($this->conn->query($sql)) {
+                // Call the logout() function
                 $this->logout();
             } else {
                 die('Error deleting your account: ' . $this->conn->error);
